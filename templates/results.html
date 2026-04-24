@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="icon">📊</i> Candidate Ranking Results</h1>
+                <p class="subtitle">Resume analysis based on job description match</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="results-card">
+                <div class="card-header">
+                    <h2>Screening Results</h2>
+                    <span class="results-count">{{ results|length }} candidates analyzed</span>
+                </div>
+
+                <div class="results-table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th class="rank-col">Rank</th>
+                                <th class="file-col">Resume File</th>
+                                <th class="score-col">Match Score</th>
+                                <th class="status-col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for name, score in results %}
+                            <tr class="result-row" data-score="{{ score }}">
+                                <td class="rank-col">
+                                    <span class="rank-badge rank-{{ loop.index }}">{{ loop.index }}</span>
+                                </td>
+                                <td class="file-col">
+                                    <div class="file-info">
+                                        <span class="file-icon">📄</span>
+                                        <span class="file-name">{{ name }}</span>
+                                    </div>
+                                </td>
+                                <td class="score-col">
+                                    <div class="score-display">
+                                        <div class="score-bar-wrapper">
+                                            <div class="score-bar" style="width: {{ score }}%"></div>
+                                        </div>
+                                        <span class="score-value">{{ score }}%</span>
+                                    </div>
+                                </td>
+                                <td class="status-col">
+                                    {% if score >= 70 %}
+                                        <span class="status-badge status-excellent">Excellent</span>
+                                    {% elif score >= 50 %}
+                                        <span class="status-badge status-good">Good</span>
+                                    {% elif score >= 30 %}
+                                        <span class="status-badge status-moderate">Moderate</span>
+                                    {% else %}
+                                        <span class="status-badge status-low">Low Match</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="results-actions">
+                    <a href="/" class="btn-secondary">
+                        <span class="btn-icon">←</span>
+                        Analyze More Resumes
+                    </a>
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <h3>Score Interpretation</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color legend-excellent"></span>
+                        <span><strong>70-100%</strong> - Excellent match with job requirements</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-good"></span>
+                        <span><strong>50-69%</strong> - Good match with most requirements</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-moderate"></span>
+                        <span><strong>30-49%</strong> - Moderate match, some key skills present</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-low"></span>
+                        <span><strong>0-29%</strong> - Low match, limited relevant experience</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="icon">📄</i> AI Resume Screening System</h1>
+                <p class="subtitle">Intelligent candidate matching powered by advanced text analysis</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="form-card">
+                <div class="card-header">
+                    <h2>Job Analysis</h2>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data" class="screening-form">
+                    <div class="form-group">
+                        <label for="job_desc">
+                            <span class="label-icon">📝</span>
+                            Job Description
+                        </label>
+                        <textarea 
+                            name="job_desc" 
+                            id="job_desc"
+                            placeholder="Enter the complete job description including required skills, qualifications, experience, and responsibilities..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resumes">
+                            <span class="label-icon">📎</span>
+                            Upload Resumes
+                        </label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" name="resumes" id="resumes" multiple accept=".pdf,.docx" required>
+                            <div class="file-upload-info">
+                                <span class="info-icon">ℹ️</span>
+                                <span>Supported formats: PDF, DOCX | Multiple files allowed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">🔍</span>
+                            Analyze Resumes
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon-large">⚡</div>
+                    <h3>Smart Analysis</h3>
+                    <p>Advanced keyword matching with weighted scoring</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon-large">📊</div>
+                    <h3>Accurate Scoring</h3>
+                    <p>Multi-method similarity calculation for precision</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon-large">🎯</div>
+                    <h3>Ranking System</h3>
+                    <p>Automatic candidate ranking by relevance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
