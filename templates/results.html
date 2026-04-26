@@ -30,10 +30,11 @@
                                 <th class="file-col">Resume File</th>
                                 <th class="score-col">Match Score</th>
                                 <th class="status-col">Status</th>
+                                <th class="actions-col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {% for name, score in results %}
+                            {% for name, score, suggestions in results %}
                             <tr class="result-row" data-score="{{ score }}">
                                 <td class="rank-col">
                                     <span class="rank-badge rank-{{ loop.index }}">{{ loop.index }}</span>
@@ -63,7 +64,47 @@
                                         <span class="status-badge status-low">Low Match</span>
                                     {% endif %}
                                 </td>
+                                <td class="actions-col">
+                                    {% if score < 50 %}
+                                        <button class="btn-suggestions" onclick="toggleSuggestions({{ loop.index }})">
+                                            💡 Get Suggestions
+                                        </button>
+                                    {% else %}
+                                        <span class="no-action">✓</span>
+                                    {% endif %}
+                                </td>
                             </tr>
+                            {% if score < 50 and suggestions %}
+                            <tr class="suggestions-row" id="suggestions-{{ loop.index }}" style="display: none;">
+                                <td colspan="5">
+                                    <div class="suggestions-container">
+                                        <h4>🎯 Improvement Suggestions for {{ name }}</h4>
+                                        <div class="suggestions-grid">
+                                            <div class="suggestion-section">
+                                                <h5>📝 Missing Keywords to Add</h5>
+                                                <ul class="suggestion-list">
+                                                    {% for suggestion in suggestions %}
+                                                        {% if 'Add these key skills' in suggestion %}
+                                                            <li class="highlight-suggestion">{{ suggestion }}</li>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                            <div class="suggestion-section">
+                                                <h5>✨ Resume Enhancement Tips</h5>
+                                                <ul class="suggestion-list">
+                                                    {% for suggestion in suggestions %}
+                                                        {% if 'Add these key skills' not in suggestion %}
+                                                            <li>{{ suggestion }}</li>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endif %}
                             {% endfor %}
                         </tbody>
                     </table>
@@ -98,7 +139,60 @@
                     </div>
                 </div>
             </div>
+            
+            <div class="templates-card">
+                <h3>📄 Best Resume Templates to Try</h3>
+                <p class="templates-subtitle">Improve your resume with these professional templates</p>
+                <div class="templates-grid">
+                    <div class="template-item">
+                        <div class="template-icon">💼</div>
+                        <h4>Professional Corporate</h4>
+                        <p>Clean and formal layout for traditional industries</p>
+                        <a href="https://canva.com/resumes/templates" target="_blank" class="template-link">View Template →</a>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-icon">🎨</div>
+                        <h4>Modern Creative</h4>
+                        <p>Eye-catching design for creative and tech roles</p>
+                        <a href="https://www.novoresume.com/resume-templates" target="_blank" class="template-link">View Template →</a>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-icon">📊</div>
+                        <h4>Technical Skills-Focused</h4>
+                        <p>Highlights technical skills and certifications</p>
+                        <a href="https://zety.com/resume-templates" target="_blank" class="template-link">View Template →</a>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-icon">🎯</div>
+                        <h4>ATS-Optimized</h4>
+                        <p>Designed to pass Applicant Tracking Systems</p>
+                        <a href="https://www.resume.com/resume-templates/" target="_blank" class="template-link">View Template →</a>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h4>💡 Quick Resume Tips</h4>
+                    <ul class="tips-list">
+                        <li>Use keywords from the job description in your resume</li>
+                        <li>Quantify achievements with numbers and percentages</li>
+                        <li>Keep formatting simple and consistent</li>
+                        <li>Include a professional summary at the top</li>
+                        <li>Proofread carefully for errors</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
+    
+    <script>
+        function toggleSuggestions(index) {
+            const row = document.getElementById('suggestions-' + index);
+            if (row.style.display === 'none') {
+                row.style.display = 'table-row';
+            } else {
+                row.style.display = 'none';
+            }
+        }
+    </script>
 </body>
 </html>
